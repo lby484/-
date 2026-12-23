@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "highlight.js/styles/github.css";
+
+@theme {
+  --color-brand: #4d6bfe;
+  --color-brand-hover: #3b57e8;
+  --color-brand-soft: #eef2ff;
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: #1f2329;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- scrollbar ---------- */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- markdown ---------- */
+.markdown {
+  line-height: 1.75;
+  font-size: 15px;
+  word-break: break-word;
+}
+.markdown > :first-child {
+  margin-top: 0;
+}
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+.markdown p {
+  margin: 0.6em 0;
+  white-space: pre-wrap;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-weight: 600;
+  margin: 1.1em 0 0.5em;
+  line-height: 1.4;
+}
+.markdown h1 {
+  font-size: 1.4em;
+}
+.markdown h2 {
+  font-size: 1.25em;
+}
+.markdown h3 {
+  font-size: 1.1em;
+}
+.markdown ul,
+.markdown ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+.markdown ul {
+  list-style: disc;
+}
+.markdown ol {
+  list-style: decimal;
+}
+.markdown li {
+  margin: 0.25em 0;
+}
+.markdown li > p {
+  margin: 0.2em 0;
+}
+.markdown a {
+  color: var(--color-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.markdown blockquote {
+  border-left: 3px solid #d0d7de;
+  padding: 0.1em 1em;
+  margin: 0.6em 0;
+  color: #57606a;
+  background: #f8fafc;
+  border-radius: 0 6px 6px 0;
+}
+.markdown hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 1em 0;
+}
+.markdown table {
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.markdown th,
+.markdown td {
+  border: 1px solid #e5e7eb;
+  padding: 6px 12px;
+  text-align: left;
+}
+.markdown th {
+  background: #f8fafc;
+  font-weight: 600;
+}
+.markdown :not(pre) > code {
+  background: #f1f3f5;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  font-size: 0.88em;
+  font-family: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+.markdown .code-block {
+  margin: 0.8em 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+.markdown .code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #eef1f5;
+  font-size: 12px;
+  color: #64748b;
+  user-select: none;
+}
+.markdown .code-head button {
+  cursor: pointer;
+  color: #475569;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.markdown .code-head button:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.markdown .code-block pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: "JetBrains Mono", Consolas, Menlo, monospace;
+  background: transparent;
+}
+.markdown .code-block pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+.markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+}
+
+/* ---------- animations ---------- */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.dot-blink {
+  animation: blink 1.2s infinite ease-in-out;
+}
